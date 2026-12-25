@@ -85,8 +85,8 @@ export const batchUnitSchema = z.object({
   // completed=正常结束且全成功；running=进行中；partial=结束/收敛但有失败 seed；failed=无成功产物
   status: z.enum(["completed", "running", "partial", "failed"]),
   videos: z.array(batchVideoSchema),
-  defects: z.record(z.number()), // 缺陷标签 → 次数（降序）
-  params: z.record(z.number()).optional(), // height/width/num_frames/num_inference_steps/fps 子集
+  defects: z.record(z.string(), z.number()), // 缺陷标签 → 次数（降序；zod 4 起 record 需显式 key 类型）
+  params: z.record(z.string(), z.number()).optional(), // height/width/num_frames/num_inference_steps/fps 子集
   durationMin: z.number().nullable(),
   reconciled: reconciledSchema.optional(), // 仅僵尸收敛批次携带（ended 仍为 null）
 });
