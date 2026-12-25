@@ -1,211 +1,216 @@
 {
-  "$ref": "#/definitions/manifest",
-  "definitions": {
-    "manifest": {
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "batch": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "ended_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model": {
       "type": "object",
       "properties": {
-        "batch": {
+        "pipeline": {
+          "default": "ref2va",
           "type": "string"
         },
-        "started_at": {
+        "variant": {
+          "default": "nf4",
           "type": "string"
-        },
-        "ended_at": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "model": {
-          "type": "object",
-          "properties": {
-            "pipeline": {
-              "type": "string",
-              "default": "ref2va"
-            },
-            "variant": {
-              "type": "string",
-              "default": "nf4"
-            }
+        }
+      },
+      "required": [
+        "pipeline",
+        "variant"
+      ],
+      "additionalProperties": false
+    },
+    "params": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ref_img": {
+            "type": "string"
           },
-          "additionalProperties": false
-        },
-        "params": {
-          "type": "object",
-          "additionalProperties": {},
-          "default": {}
-        },
-        "records": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "ref_img": {
-                "type": "string"
-              },
-              "seed": {
-                "type": "integer"
-              },
-              "status": {
-                "type": "string"
-              },
-              "video_path": {
-                "type": "string"
-              },
-              "gen_seconds": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              },
-              "peak_rss_gb": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              },
-              "time": {
-                "type": "string"
-              },
-              "mps_alloc_gb": {
-                "type": [
-                  "number",
-                  "null"
-                ]
-              },
-              "lipsync": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "score_norm": {
-                        "type": [
-                          "number",
-                          "null"
-                        ]
-                      },
-                      "av_offset": {
-                        "type": "number"
-                      },
-                      "confidence": {
-                        "type": [
-                          "number",
-                          "null"
-                        ]
-                      },
-                      "backend": {
-                        "type": "string"
-                      },
-                      "scored_at": {
-                        "type": "string"
-                      }
-                    },
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "human": {
+          "seed": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "status": {
+            "type": "string"
+          },
+          "video_path": {
+            "type": "string"
+          },
+          "gen_seconds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "peak_rss_gb": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "time": {
+            "type": "string"
+          },
+          "mps_alloc_gb": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lipsync": {
+            "anyOf": [
+              {
                 "type": "object",
                 "properties": {
-                  "score": {
+                  "score_norm": {
                     "type": [
                       "number",
                       "null"
                     ]
                   },
-                  "tags": {
+                  "av_offset": {
+                    "type": "number"
+                  },
+                  "confidence": {
                     "type": [
-                      "string",
+                      "number",
                       "null"
                     ]
                   },
-                  "notes": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                  "backend": {
+                    "type": "string"
+                  },
+                  "scored_at": {
+                    "type": "string"
                   }
                 },
                 "additionalProperties": false
               },
-              "video_mode": {
-                "type": "string",
-                "enum": [
-                  "ref2va",
-                  "fl2va",
-                  "frames"
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "human": {
+            "type": "object",
+            "properties": {
+              "score": {
+                "type": [
+                  "number",
+                  "null"
                 ]
               },
-              "asset_ref": {
-                "type": "string"
+              "tags": {
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
-              "pacing": {
-                "type": "string"
-              },
-              "reason": {
-                "type": "string",
-                "enum": [
-                  "sigterm",
-                  "window_timeout",
-                  "oom",
-                  "model_error",
-                  "score_backend_missing",
-                  "ref_missing",
-                  "unknown"
+              "notes": {
+                "type": [
+                  "string",
+                  "null"
                 ]
               }
             },
-            "required": [
-              "ref_img",
-              "seed",
-              "status"
-            ],
-            "additionalProperties": true
+            "additionalProperties": false
+          },
+          "video_mode": {
+            "type": "string",
+            "enum": [
+              "ref2va",
+              "fl2va",
+              "frames"
+            ]
+          },
+          "asset_ref": {
+            "type": "string"
+          },
+          "pacing": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "sigterm",
+              "window_timeout",
+              "oom",
+              "model_error",
+              "score_backend_missing",
+              "ref_missing",
+              "unknown"
+            ]
           }
         },
-        "reconciled": {
-          "type": "object",
-          "properties": {
-            "at": {
-              "type": "string"
-            },
-            "status": {
-              "type": "string",
-              "enum": [
-                "partial",
-                "failed"
-              ]
-            },
-            "reason": {
-              "type": "string"
-            },
-            "by": {
-              "type": "string"
-            },
-            "retry_hint": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "at",
-            "status",
-            "reason",
-            "by"
-          ],
-          "additionalProperties": false
+        "required": [
+          "ref_img",
+          "seed",
+          "status"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    "reconciled": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "partial",
+            "failed"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "by": {
+          "type": "string"
+        },
+        "retry_hint": {
+          "type": "string"
         }
       },
       "required": [
-        "batch",
-        "started_at",
-        "model",
-        "records"
+        "at",
+        "status",
+        "reason",
+        "by"
       ],
-      "additionalProperties": true
+      "additionalProperties": false
     }
   },
-  "$schema": "http://json-schema.org/draft-07/schema#"
+  "required": [
+    "batch",
+    "started_at",
+    "model",
+    "params",
+    "records"
+  ],
+  "additionalProperties": {}
 }
